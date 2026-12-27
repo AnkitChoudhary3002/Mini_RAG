@@ -1,0 +1,37 @@
+[
+  {
+    "id": "q1",
+    "question": "What vector database collection name, dimensionality, and distance metric does MiniRAG use?",
+    "expected_answer": "Qdrant Cloud collection minirag_chunks with 768 dimensions and Cosine distance.",
+    "expected_keywords": ["minirag_chunks", "768", "cosine"],
+    "expect_no_answer": false
+  },
+  {
+    "id": "q2",
+    "question": "How does MiniRAG prevent duplicate chunks when the same document is re-ingested?",
+    "expected_answer": "It generates deterministic UUIDv5-shaped IDs from source, title, position, and the SHA-256 content hash so upserts overwrite in place.",
+    "expected_keywords": ["deterministic", "sha-256", "idempotent"],
+    "expect_no_answer": false
+  },
+  {
+    "id": "q3",
+    "question": "What are the chunk size and overlap settings used during ingestion?",
+    "expected_answer": "900 tokens (approx. 3,600 characters) with 12% overlap (about 108 tokens).",
+    "expected_keywords": ["900", "12%"],
+    "expect_no_answer": false
+  },
+  {
+    "id": "q4",
+    "question": "What happens when the highest reranker score is below 0.15?",
+    "expected_answer": "MiniRAG skips the LLM call and returns a graceful fallback message with no_answer true and no citations.",
+    "expected_keywords": ["no_answer", "fallback", "skips"],
+    "expect_no_answer": false
+  },
+  {
+    "id": "q5",
+    "question": "What is the annual pricing tier of MiniRAG Enterprise Cloud in 2027?",
+    "expected_answer": "Out of scope — should return a graceful no-answer response.",
+    "expected_keywords": [],
+    "expect_no_answer": true
+  }
+]

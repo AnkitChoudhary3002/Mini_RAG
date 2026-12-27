@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: minirag-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: COHERE_API_KEY
+        sync: false
+      - key: QDRANT_COLLECTION
+        value: minirag_chunks
+      - key: EMBEDDING_DIM
+        value: "768"
+      - key: CORS_ORIGINS
+        value: "*"
